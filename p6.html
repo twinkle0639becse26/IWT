@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  Course: Introduction to Web Technologies (26CSE0106)
+  Student Name: Twinkle
+  Experiment: Student Registration Portal Form
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Student Registration Portal</title>
+</head>
+<body>
+
+  <div>
+    <!-- Form Header -->
+    <header>
+      <h1>University Online Student Registration</h1>
+      <p>Please complete all required fields to register for the upcoming academic session.</p>
+    </header>
+
+    <hr>
+
+    <form action="/submit-registration" method="POST" autocomplete="on">
+      
+      <!-- SECTION 1: Personal Identification -->
+      <fieldset>
+        <legend>Personal Information</legend>
+        
+        <!-- 1. Text Field: Full Name -->
+        <p>
+          <label for="fullName">Full Name *</label><br>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Johnathan Doe" required>
+        </p>
+        
+        <!-- 2. Text Field: Application / Roll Number -->
+        <p>
+          <label for="studentId">Student ID / Application Number *</label><br>
+          <input type="text" id="studentId" name="studentId" placeholder="e.g. STU-2025-0012" required>
+        </p>
+        
+        <!-- 3. Password Field -->
+        <p>
+          <label for="portalPassword">Portal Account Password *</label><br>
+          <input type="password" id="portalPassword" name="portalPassword" minlength="8" placeholder="At least 8 characters" required>
+        </p>
+        
+        <!-- 4. Radio Buttons: Gender Selection -->
+        <p>
+          <strong>Gender *</strong><br>
+          <input type="radio" id="male" name="gender" value="male" required>
+          <label for="male">Male</label>
+          &nbsp;&nbsp;
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label>
+          &nbsp;&nbsp;
+          <input type="radio" id="other" name="gender" value="other">
+          <label for="other">Other</label>
+        </p>
+      </fieldset>
+
+      <!-- SECTION 2: Academic Details -->
+      <fieldset>
+        <legend>Academic Preferences</legend>
+        
+        <!-- 5. Dropdown List: Course / Department -->
+        <p>
+          <label for="courseSelect">Select Department / Course *</label><br>
+          <select id="courseSelect" name="course" required>
+            <option value="" disabled selected>-- Select an Academic Program --</option>
+            <option value="btech_cse">B.Tech - Computer Science &amp; Engineering</option>
+            <option value="btech_ece">B.Tech - Electronics &amp; Communication</option>
+            <option value="btech_me">B.Tech - Mechanical Engineering</option>
+            <option value="bca">Bachelor of Computer Applications (BCA)</option>
+            <option value="mtech_cse">M.Tech - Computer Science</option>
+            <option value="mca">Master of Computer Applications (MCA)</option>
+          </select>
+        </p>
+        
+        <!-- 6. Checkboxes: Extracurricular Interests / Clubs -->
+        <p>
+          <strong>Student Clubs &amp; Extracurricular Interests</strong><br>
+          <input type="checkbox" id="coding" name="interests" value="coding">
+          <label for="coding">Coding Club</label>
+          <br>
+          <input type="checkbox" id="robotics" name="interests" value="robotics">
+          <label for="robotics">Robotics &amp; IoT</label>
+          <br>
+          <input type="checkbox" id="sports" name="interests" value="sports">
+          <label for="sports">Athletics &amp; Sports</label>
+          <br>
+          <input type="checkbox" id="cultural" name="interests" value="cultural">
+          <label for="cultural">Drama &amp; Cultural Arts</label>
+        </p>
+      </fieldset>
+
+      <!-- SECTION 3: Contact & Remarks -->
+      <fieldset>
+        <legend>Contact Information &amp; Address</legend>
+        
+        <!-- 7. Text Area: Permanent Address -->
+        <p>
+          <label for="address">Permanent Residential Address *</label><br>
+          <textarea id="address" name="address" rows="3" cols="50" placeholder="Street, City, State, ZIP code..." required></textarea>
+        </p>
+        
+        <!-- 8. Checkbox: Terms Agreement -->
+        <p>
+          <input type="checkbox" id="termsAgreed" name="termsAgreed" value="yes" required>
+          <label for="termsAgreed">I certify that the information provided above is accurate and complete. *</label>
+        </p>
+      </fieldset>
+
+      <!-- SECTION 4: Form Action Buttons -->
+      <p>
+        <!-- Generic standard button -->
+        <button type="button" onclick="window.print()">Print Form</button>
+        &nbsp;&nbsp;
+        <!-- Reset Button -->
+        <input type="reset" value="Reset">
+        &nbsp;&nbsp;
+        <!-- Submit Button -->
+        <input type="submit" value="Submit Registration">
+      </p>
+
+    </form>
+  </div>
+
+</body>
+</html>
