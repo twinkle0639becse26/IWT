@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Portal</title>
+  <style>
+    /* --------------------------------------------------
+       CSS Reset & Modern Theme Variables
+    --------------------------------------------------- */
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --focus-ring: rgba(37, 99, 235, 0.25);
+      --valid-color: #16a34a;
+      --invalid-color: #dc2626;
+      --invalid-bg: #fef2f2;
+      --radius: 8px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    /* --------------------------------------------------
+       Form Container Layout
+    --------------------------------------------------- */
+    .form-container {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 680px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    legend {
+      padding: 0 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 580px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .required-star {
+      color: var(--invalid-color);
+    }
+
+    /* --------------------------------------------------
+       Input Styling & HTML5 Validation States
+    --------------------------------------------------- */
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background-color: #fff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    /* Visual validation hints using pseudo-classes */
+    input:not(:placeholder-shown):valid,
+    select:valid {
+      border-color: var(--valid-color);
+    }
+
+    /* Highlights invalid fields only after the user has interacted with them */
+    input:not(:placeholder-shown):invalid:not(:focus) {
+      border-color: var(--invalid-color);
+      background-color: var(--invalid-bg);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Checkbox layout */
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-weight: 400;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    /* --------------------------------------------------
+       Action Buttons
+    --------------------------------------------------- */
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button[type="reset"] {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    button[type="reset"]:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    button[type="submit"] {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="form-container">
+    <header>
+      <h1>Student Registration Portal</h1>
+      <p>Please provide your academic and contact details to register.</p>
+    </header>
+
+    <form action="/submit-registration" method="POST" autocomplete="on">
+      
+      <!-- Section 1: Personal Information -->
+      <fieldset>
+        <legend>1. Personal Information</legend>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required-star">*</span></label>
+            <input 
+              type="text" 
+              id="fullName" 
+              name="fullName" 
+              placeholder="e.g., Alex Johnson"
+              required 
+              minlength="3" 
+              maxlength="50" 
+              pattern="^[A-Za-z\s]+$" 
+              title="Full Name must only contain alphabetic letters and spaces (3 to 50 characters)."
+            >
+            <span class="hint">Letters only (3–50 characters).</span>
+          </div>
+
+          <div class="form-group">
+            <label for="rollNumber">Roll / Student ID <span class="required-star">*</span></label>
+            <input 
+              type="text" 
+              id="rollNumber" 
+              name="rollNumber" 
+              placeholder="e.g., CS2026105"
+              required 
+              minlength="6"
+              maxlength="12"
+              pattern="^[A-Z0-9]{6,12}$" 
+              title="Must be 6–12 uppercase alphanumeric characters (no spaces or special symbols)."
+            >
+            <span class="hint">Alphanumeric, uppercase (6–12 chars).</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dob">Date of Birth <span class="required-star">*</span></label>
+            <input 
+              type="date" 
+              id="dob" 
+              name="dob" 
+              required 
+              min="1995-01-01" 
+              max="2010-12-31" 
+              title="Applicants must be born between Jan 1, 1995 and Dec 31, 2010."
+            >
+            <span class="hint">Eligible range: 1995 to 2010.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="age">Age <span class="required-star">*</span></label>
+            <input 
+              type="number" 
+              id="age" 
+              name="age" 
+              placeholder="18"
+              required 
+              min="16" 
+              max="35" 
+              step="1"
+              title="Age must be a whole number between 16 and 35."
+            >
+            <span class="hint">Min 16, Max 35.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Section
