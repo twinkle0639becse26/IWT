@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===================================================
+       1. Core Character Encoding & Viewport Setup
+  ==================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- ===================================================
+       2. Basic SEO Meta Tags
+  ==================================================== -->
+  <title>CS204: Modern Web Architecture & Frontend Engineering | Chitkara University</title>
+  <meta name="description" content="Master semantic HTML5, modern CSS3 layout systems, and client-side web architecture with CS204. Designed for undergraduate engineering students.">
+  <meta name="keywords" content="CS204, Web Architecture, HTML5 Semantic Elements, CSS Grid, Flexbox, Frontend Engineering, College Course">
+  <meta name="author" content="Department of Computer Science & Engineering">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://courses.university.edu/cs204-web-architecture">
+
+  <!-- ===================================================
+       3. Favicon Configuration (Inline SVG Data URI)
+  ==================================================== -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+
+  <!-- ===================================================
+       4. Social Graph Meta Tags (Open Graph & Twitter)
+  ==================================================== -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CS204: Modern Web Architecture & Frontend Engineering">
+  <meta property="og:description" content="Comprehensive curriculum covering web foundations, accessibility, and modern responsive design.">
+  <meta property="og:url" content="https://courses.university.edu/cs204-web-architecture">
+  <meta property="og:image" content="https://courses.university.edu/images/cs204-cover.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CS204: Modern Web Architecture">
+  <meta name="twitter:description" content="Undergraduate semester course on web standards, semantic structures, and modern CSS.">
+  <meta name="twitter:image" content="https://courses.university.edu/images/cs204-cover.jpg">
+
+  <!-- ===================================================
+       5. Schema.org JSON-LD (Search Rich Snippets)
+  ==================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Modern Web Architecture & Frontend Engineering",
+    "description": "Foundational and modern principles of web layout design, semantic markup, and responsive front-end programming.",
+    "provider": {
+      "@type": "CollegeOrUniversity",
+      "name": "Chitkara University",
+      "sameAs": "https://www.chitkara.edu.in"
+    },
+    "courseCode": "CS204",
+    "educationalCredentialAwarded": "4 Academic Credits",
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "courseMode": "Blended / Online",
+      "courseWorkload": "PT45H"
+    }
+  }
+  </script>
+
+  <!-- ===================================================
+       6. Embedded Stylesheet (Mobile-First & Clean UI)
+  ==================================================== -->
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+    }
+
+    /* Skip Navigation Link for Web Accessibility (A11y) */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      border-radius: 0 0 4px 0;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Site Header & Navigation */
+    .site-header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .site-nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus {
+      color: var(--primary-light);
+    }
+
+    /* Hero Section */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .course-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #93c5fd;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-banner h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      max-width: 750px;
+      color: #cbd5e1;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    /* Main Grid Layout */
+    .page-layout {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Content Cards */
+    .content-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .content-card h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    .content-card h3 {
+      font-size: 1.15rem;
+      margin: 1.25rem 0 0.5rem 0;
+      color: var(--text-dark);
+    }
+
+    .syllabus-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .module-item {
+      padding: 1rem;
+      background-color: var(--bg-light);
+      border-left: 4px solid var(--primary-light);
+      border-radius: 4px;
+    }
+
+    /* Sidebar / Aside */
+    .sidebar-widget {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-widget h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .widget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .widget-table td {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .widget-table td:first-child {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn-register {
+      display: block;
+      text-align: center;
+      background-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.85rem;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 1.25rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-register:hover {
+      background-color: #b45309;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      margin-top: 3rem;
+    }
+
+    .site-footer a {
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Accessible Skip Navigation -->
+  <a href="#main-content" class="skip-link">Skip to course syllabus</a>
+
+  <!-- Header & Primary Navigation -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="Course Portal Home">AcademiaOnline</a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#curriculum">Syllabus</a></li>
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#instructor">Instructor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Course Introduction Section -->
+  <section class="hero-banner" aria-labelledby="course-heading">
+    <div class="hero-content">
+      <span class="course-badge">Course Code: CS204</span>
+      <h1 id="course-heading">Modern Web Architecture & Frontend Engineering</h1>
+      <p class="hero-subtitle">
+        A hands-on, rigorous study of semantic web structures, CSS layout engines, responsive web development, and search accessibility.
+      </p>
+      <div class="meta-pills">
+        <span>⏱️ <strong>Duration:</strong> 14 Weeks</span>
+        <span>🎓 <strong>Credits:</strong> 4.0 ECTS</span>
+        <span>🌐 <strong>Format:</strong> Online / Blended</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area with Semantic Grid -->
+  <div class="page-layout">
+    
+    <main id="main-content">
+      <!-- Section: Overview -->
+      <article class="content-card" id="overview">
+        <h2>Course Overview</h2>
+        <p>
+          The <strong>CS204</strong> curriculum bridges fundamental document structure with modern standards in browser performance, responsive design, and machine readability. Students construct resilient, accessible front-ends adhering to current W3C standards and search optimization fundamentals.
+        </p>
+      </article>
+
+      <!-- Section: Curriculum / Syllabus -->
+      <section class="content-card" id="curriculum">
+        <h2>Curriculum Breakdown</h2>
+        <ul class="syllabus-list">
+          <li class="module-item">
+            <h3>Module 1: Semantic Document Architecture</h3>
+            <p>Mastering HTML5 landmarks (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>), accessibility trees, and proper heading hierarchies.</p>
+          </li>
+          <li class="module-item">
+            <h3>Module 2: Search Engine Optimization & Metadata</h3>
+            <p>Implementing Open Graph cards, dynamic favicons, mobile viewports, and Schema.org JSON-LD microdata.</p>
+          </li>
+          <li class="module-item">
+            <h3>Module 3: CSS Layout Systems</h3>
+            <p>Deep-dive into multi-axis Flexbox models, two-dimensional CSS Grid layouts, and responsive media queries.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section: Prerequisites -->
+      <section class="content-card" id="prerequisites">
+        <h2>Prerequisites & Requirements</h2>
+        <p>To succeed in this course, participants should have:</p>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+          <li>Basic programming literacy (understanding variables and conditional logic).</li>
+          <li>A modern text editor (such as VS Code or Sublime Text).</li>
+          <li>Familiarity with standard desktop web browsers and developer inspection tools.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Sidebar / Aside -->
+    <aside aria-label="Course Enrollment and Faculty Information">
+      <div class="sidebar-widget">
+        <h3>Enrollment Summary</h3>
+        <table class="widget-table">
+          <tbody>
+            <tr>
+              <td>Level</td>
+              <td>Undergraduate (Year 2)</td>
+            </tr>
+            <tr>
+              <td>Enrollment</td>
+              <td>Open for Autumn Term</td>
+            </tr>
+            <tr>
+              <td>Exam Mode</td>
+              <td>Continuous Evaluation & CAT</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="#enroll" class="btn-register">Enroll in CS204</a>
+      </div>
+
+      <div class="sidebar-widget" id="instructor">
+        <h3>Course Instructor</h3>
+        <p><strong>Prof. A. Sharma</strong></p>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Senior Faculty, Computer Science & Engineering</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+          Specialist in Human-Computer Interaction, distributed web protocols, and accessible system design.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2025 Chitkara University &bull; School of Computer Science & Engineering.</p>
+    <p style="margin-top: 0.4rem;">
+      <a href="/privacy">Privacy Notice</a> &bull; 
+      <a href="/accessibility">Accessibility Statement</a> &bull; 
+      <a href="/sitemap.xml">XML Sitemap</a>
+    </p>
+  </footer>
+
+</body>
+</html>
