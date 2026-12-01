@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprehensive CSS Foundations Guide</title>
+
+    <!-- 1. EXTERNAL CSS LINK -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 2. INTERNAL CSS (Page-Specific Customizations) -->
+    <style>
+        /* ID Selector for the main document header */
+        #main-header {
+            background-color: #1a5276; /* Dark Blue Hex */
+            color: #ffffff;            /* White Hex */
+            text-align: center;
+            padding: 30px 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Class Selector for styled intro paragraphs */
+        .lead-paragraph {
+            color: rgb(44, 62, 80);    /* Deep Slate RGB */
+            font-size: 1.25rem;        /* Sized relative to root font-size */
+            line-height: 1.6;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* Descendant Selector (Selects only span elements inside class ".accent-box") */
+        .accent-box span {
+            color: rgb(192, 57, 43);   /* Rich Red RGB */
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        /* Attribute Selector (Targets links with target="_blank") */
+        a[target="_blank"] {
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Target of ID Selector (#main-header) -->
+    <header id="main-header">
+        <h1>CSS Styling Foundations</h1>
+        <p>A Structured Reference for Selectors, Typography, and Units</p>
+    </header>
+
+    <!-- Wrapper div for page layout limits (Styled in style.css) -->
+    <div class="content-wrapper">
+
+        <!-- SECTION 1: INTRODUCTION -->
+        <section>
+            <h2>1. Document Overview</h2>
+            <!-- Target of Class Selector (.lead-paragraph) -->
+            <p class="lead-paragraph">
+                This document serves as a comprehensive, self-contained reference page. It is styled entirely using basic CSS properties to demonstrate standard, beginner-friendly layout structures.
+            </p>
+            <p>
+                By linking an external stylesheet, writing internal document-level styles, and applying isolated inline styles, we can observe the CSS priority hierarchy (the Cascade) in real-time.
+            </p>
+        </section>
+
+        <!-- SECTION 2: THE CASCADE DEMONSTRATION -->
+        <section>
+            <h2>2. The Three Methods of CSS Styling</h2>
+            <p>
+                CSS can be declared in three distinct locations. When the same property is targeted by multiple methods, the browser resolves conflict using specificity rules:
+            </p>
+
+            <!-- Accent Box block -->
+            <div class="accent-box">
+                <p>
+                    <strong>Method A (External):</strong> Global base rules, margins, and resets are imported from <code>style.css</code>.
+                </p>
+                <p>
+                    <strong>Method B (Internal):</strong> Layout constraints or page-specific variations (like this colored alert box block) are managed in the <code>&lt;style&gt;</code> block within the header.
+                </p>
+                <!-- Inline CSS applied to demonstrate direct overrides -->
+                <p style="color: #e67e22; font-weight: bold; font-size: 15px; border-left: 4px solid #e67e22; padding-left: 10px;">
+                    Method C (Inline Override): This specific line has been colored bright orange using inline styles directly inside its HTML tag, bypassing all external rules.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CSS SELECTORS & TYPOGRAPHY -->
+        <section>
+            <h2>3. Typography & CSS Selectors</h2>
+            <p>
+                Targeting HTML nodes accurately allows you to establish structural readability. This page demonstrates several key selector categories:
+            </p>
+
+            <ul>
+                <li><strong>Universal Selector (*):</strong> Clears natural margins and padding to build a clean canvas.</li>
+                <li><strong>Element Selector (p, h2, li):</strong> Sets clean spacing and consistent fonts globally.</li>
+                <li><strong>Class Selector (.lead-paragraph):</strong> Applies style groups dynamically to any element.</li>
+                <li><strong>ID Selector (#main-header):</strong> Targets a unique element on the page.</li>
+                <li><strong>Descendant Selector (.accent-box span):</strong> Allows targeting of <span>nested elements</span> cleanly.</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 4: COLOR SYSTEMS & UNITS -->
+        <section>
+            <h2>4. Sizing Units & Color Systems</h2>
+            <p>
+                Standard practice involves matching appropriate units to specific properties. This webpage demonstrates the implementation of absolute and relative scales side-by-side:
+            </p>
+
+            <!-- Nested sub-heading -->
+            <h3>Relative vs. Absolute Sizing</h3>
+            <p>
+                Our structural spacing (like margins and paddings) uses absolute pixel values (<code>px</code>) to maintain strict layout boundaries, while typography scales cleanly using <code>rem</code> units relative to the root font scale.
+            </p>
+
+            <h3>The Three Primary Color Models</h3>
+            <p>
+                Colors can be declared using three standard syntaxes:
+            </p>
+            <ol>
+                <li><strong>Named Colors:</strong> Standard colors like <code>red</code>, <code>blue</code>, or <code>yellow</code>.</li>
+                <li><strong>HEX Values:</strong> Highly specific hexadecimal codes such as <code>#34495e</code>.</li>
+                <li><strong>RGB Values:</strong> Functional declarations using red, green, and blue coordinates like <code>rgb(44, 62, 80)</code>.</li>
+            </ol>
+        </section>
+
+    </div>
+
+    <!-- Document Footer (Targeted by element selectors in style.css) -->
+    <footer>
+        <p>CSS Foundations Guide • Built for Academic Learning</p>
+        <p>Learn more about standards at <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>.</p>
+    </footer>
+
+</body>
+</html>
