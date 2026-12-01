@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chitkara University Student Portal</title>
+  <style>
+    /* Setting the main page background color */
+    body {
+      background-color: #f0f4f8;
+      color: #333333;
+      font-family: sans-serif;
+    }
+
+    /* Setting header background to white */
+    header {
+      background-color: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    h1, h2 {
+      color: #1e3a8a;
+    }
+
+    /* Simple Table Backgrounds and Borders */
+    table {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Table headers have a different background */
+    th {
+      background-color: #e2e8f0;
+    }
+
+    /* Forms with a simple white background */
+    form {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Inputs with white background */
+    input, select, textarea {
+      background-color: #ffffff;
+      border: 1px solid #94a3b8;
+    }
+
+    /* A simple green background highlight for "Pass" */
+    .pass-badge {
+      background-color: #dcfce7;
+      color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Chitkara Student Portal</h1>
+    <p>Student Name: Alex Taylor | ID: 2026-CS-4091</p>
+  </header>
+
+  <!-- MAIN STUDENT DETAILS -->
+  <main>
+    
+    <!-- DASHBOARD -->
+    <section>
+      <h2>Welcome, Alex</h2>
+      <p>Your Semester Progress:</p>
+      <ul>
+        <li>Academic GPA: 9.50</li>
+        <li>Enrolled Credits: 18</li>
+        <li>Attendance: 96.4%</li>
+      </ul>
+
+      <h3>Today's Lectures</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Course Title</th>
+            <th>Time</th>
+            <th>Room</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CS301</td>
+            <td>Database Systems</td>
+            <td>09:00 AM</td>
+            <td>Block-C, 302</td>
+          </tr>
+          <tr>
+            <td>CS304</td>
+            <td>Computer Networks</td>
+            <td>11:30 AM</td>
+            <td>Block-A, 105</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <br />
+
+    <!-- GRADES -->
+    <section>
+      <h2>Academic Record</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Semester</th>
+            <th>Subject Code</th>
+            <th>Subject Title</th>
+            <th>Credits</th>
+            <th>Grade Point</th>
+            <th>Result Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sem 3</td>
+            <td>CS201</td>
+            <td>Structured Programming Concepts</td>
+            <td>4</td>
+            <td>10.0</td>
+            <td><span class="pass-badge">Pass</span></td>
+          </tr>
+          <tr>
+            <td>Sem 3</td>
+            <td>MA202</td>
+            <td>Discrete Structures</td>
+            <td>3</td>
+            <td>9.0</td>
+            <td><span class="pass-badge">Pass</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <br />
+
+    <!-- ENROLLMENT FORM -->
+    <section>
+      <h2>Course Enrollment Form</h2>
+      <form>
+        <p>
+          <label>Select Elective:</label><br />
+          <select>
+            <option value="">-- Choose Module --</option>
+            <option value="CS402">CS402 - Cloud Architectures</option>
+            <option value="CS408">CS408 - AI & Deep Learning</option>
+          </select>
+        </p>
+        <p>
+          <input type="submit" value="Submit Enrollment" />
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <br />
+
+</body>
+</html>
